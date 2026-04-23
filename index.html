@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PH Plásticos — Acessórios e Peças para Linha Automotiva</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:        #0C0C0C;
+            --surface:   #141414;
+            --border:    rgba(255,255,255,0.06);
+            --cream:     #EDE8DE;
+            --cream-dim: #A09A8E;
+            --orange:    #FF4520;
+            --orange-lo: rgba(255,69,32,0.12);
+            --white:     #F8F6F2;
+            --muted:     #555550;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--cream);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ─── CURSOR ─────────────────────────────────── */
+        #cursor-dot {
+            width: 8px; height: 8px;
+            background: var(--orange);
+            border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9999;
+            transform: translate(-50%,-50%);
+            transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+        }
+        #cursor-ring {
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,69,32,0.5);
+            border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 9998;
+            transform: translate(-50%,-50%);
+            transition: transform 0.28s cubic-bezier(.23,1,.32,1), width 0.3s, height 0.3s, border-color 0.2s;
+        }
+        body:has(a:hover) #cursor-ring,
+        body:has(button:hover) #cursor-ring {
+            width: 56px; height: 56px;
+            border-color: var(--orange);
+        }
+
+        /* ─── NAV ─────────────────────────────────────── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 28px 64px;
+            transition: padding .4s ease, background .4s ease, backdrop-filter .4s ease;
+        }
+        nav.scrolled {
+            padding: 16px 64px;
+            background: rgba(12,12,12,.88);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            letter-spacing: 4px;
+            color: var(--white);
+            text-decoration: none;
+        }
+        .nav-logo em { color: var(--orange); font-style: normal; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a {
+            color: var(--cream-dim);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--orange); }
+        .nav-cta {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--white) !important;
+            padding: 10px 26px;
+            font-size: 11px !important;
+            letter-spacing: 2px !important;
+            font-weight: 600 !important;
+            transition: background .2s, transform .2s;
+        }
+        .nav-cta:hover { background: #cc3516 !important; transform: translateY(-1px); }
+
+        /* ─── HERO ────────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 55% 45%;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-glow {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 50% 70% at 70% 40%, rgba(255,69,32,.1) 0%, transparent 55%),
+                radial-gradient(ellipse 30% 40% at 20% 90%, rgba(255,69,32,.05) 0%, transparent 50%);
+        }
+        .hero-grain {
+            position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .025;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .hero-left {
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 140px 64px 80px;
+            position: relative; z-index: 2;
+        }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 14px;
+            font-size: 10px; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--orange);
+            margin-bottom: 36px;
+            opacity: 0; animation: fadeUp .8s .2s forwards;
+        }
+        .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--orange); }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(88px, 10.5vw, 156px);
+            line-height: .88;
+            letter-spacing: 2px;
+            opacity: 0; animation: fadeUp .8s .4s forwards;
+        }
+        .hero-title .line1 { color: var(--white); display: block; }
+        .hero-title .line2 {
+            display: block;
+            -webkit-text-stroke: 1.5px var(--cream-dim);
+            color: transparent;
+        }
+        .hero-title .line3 { color: var(--orange); display: block; }
+
+        .hero-desc {
+            margin-top: 44px;
+            font-size: 16px; font-weight: 300;
+            color: var(--cream-dim); line-height: 1.75;
+            max-width: 380px;
+            opacity: 0; animation: fadeUp .8s .6s forwards;
+        }
+        .hero-actions {
+            display: flex; gap: 24px; align-items: center;
+            margin-top: 52px;
+            opacity: 0; animation: fadeUp .8s .8s forwards;
+        }
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 17px 44px;
+            font-family: 'Jost', sans-serif;
+            font-size: 12px; font-weight: 600;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            cursor: none;
+            transition: background .2s, transform .2s;
+        }
+        .btn-primary:hover { background: #cc3516; transform: translateY(-2px); }
+        .btn-ghost {
+            color: var(--cream-dim); font-size: 12px; font-weight: 400;
+            letter-spacing: 2px; text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px;
+            transition: color .2s, gap .2s;
+        }
+        .btn-ghost::after { content: '→'; font-size: 16px; transition: transform .2s; }
+        .btn-ghost:hover { color: var(--white); gap: 18px; }
+
+        .hero-right {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero-visual {
+            position: relative; width: 420px; height: 500px;
+        }
+        /* Abstract plastic orbs */
+        .orb {
+            position: absolute; border-radius: 50%;
+            animation: drift 8s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle at 35% 35%, rgba(255,69,32,.35), rgba(255,69,32,.02) 70%);
+            border: 1px solid rgba(255,69,32,.2);
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            backdrop-filter: blur(1px);
+            box-shadow: inset 0 0 60px rgba(255,69,32,.1), 0 0 80px rgba(255,69,32,.08);
+        }
+        .orb-2 {
+            width: 130px; height: 130px;
+            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.12), transparent 70%);
+            border: 1px solid rgba(255,255,255,.12);
+            top: 8%; right: 12%;
+            animation-delay: -3s;
+        }
+        .orb-3 {
+            width: 70px; height: 70px;
+            background: var(--orange);
+            bottom: 18%; left: 8%;
+            animation-delay: -5s;
+            opacity: .8;
+            box-shadow: 0 0 40px rgba(255,69,32,.4);
+        }
+        .orb-4 {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            top: 20%; left: 12%;
+            animation-delay: -1.5s;
+        }
+        .ring-deco {
+            position: absolute;
+            width: 360px; height: 360px;
+            border: 1px solid rgba(255,255,255,.04);
+            border-radius: 50%;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            animation: spin-slow 30s linear infinite;
+        }
+        .ring-deco::before {
+            content: '';
+            position: absolute;
+            width: 10px; height: 10px;
+            background: var(--orange);
+            border-radius: 50%;
+            top: -5px; left: 50%;
+            transform: translateX(-50%);
+        }
+        .hero-line {
+            position: absolute;
+            bottom: 48px; left: 64px; right: 64px; z-index: 2;
+            display: flex; justify-content: space-between; align-items: center;
+            opacity: 0; animation: fadeIn 1s 1.2s forwards;
+        }
+        .hero-scroll {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+        }
+        .scroll-line {
+            width: 1px; height: 40px;
+            background: linear-gradient(to bottom, var(--orange), transparent);
+            animation: scroll-pulse 2s ease-in-out infinite;
+        }
+        .hero-badge {
+            font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(-50%,-50%) translateY(0) rotate(0deg); }
+            33% { transform: translate(-50%,-50%) translateY(-16px) rotate(3deg); }
+            66% { transform: translate(-50%,-50%) translateY(8px) rotate(-2deg); }
+        }
+        @keyframes spin-slow { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scroll-pulse { 0%,100% { opacity: .3; height: 40px; } 50% { opacity: 1; height: 56px; } }
+
+        /* ─── TICKER ──────────────────────────────────── */
+        .ticker {
+            background: var(--orange);
+            overflow: hidden; white-space: nowrap;
+            padding: 14px 0;
+            position: relative; z-index: 3;
+        }
+        .ticker-track {
+            display: inline-flex;
+            animation: ticker-move 22s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        .ticker-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px; letter-spacing: 5px;
+            color: var(--white); padding: 0 36px;
+        }
+        .ticker-sep { color: rgba(255,255,255,.35); padding: 0; }
+        @keyframes ticker-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* ─── STATS ───────────────────────────────────── */
+        .stats {
+            display: grid; grid-template-columns: repeat(4,1fr);
+        }
+        .stat-item {
+            padding: 72px 48px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            text-align: center;
+            position: relative; overflow: hidden;
+            transition: background .3s;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-item:hover { background: #1a1a1a; }
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 2px;
+            background: var(--orange);
+            transition: width .4s ease;
+        }
+        .stat-item:hover::before { width: 60%; }
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 80px; line-height: 1;
+            color: var(--orange);
+            letter-spacing: 2px;
+        }
+        .stat-unit {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 40px;
+            color: rgba(255,69,32,.5);
+        }
+        .stat-label {
+            font-size: 10px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--muted);
+            margin-top: 14px;
+        }
+
+        /* ─── SECTIONS ────────────────────────────────── */
+        .section-eyebrow {
+            font-size: 10px; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--orange);
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(52px, 5.5vw, 88px);
+            line-height: .92; color: var(--white);
+        }
+
+        /* ─── PRODUCTS ────────────────────────────────── */
+        .products-section {
+            padding: 120px 64px;
+        }
+        .products-head {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 64px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: 3px;
+        }
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: none;
+            background: var(--surface);
+        }
+        .product-card.wide {
+            grid-column: span 2;
+            aspect-ratio: 8/5;
+        }
+        .card-bg {
+            position: absolute; inset: 0;
+            transition: transform .7s cubic-bezier(.23,1,.32,1);
+        }
+        .product-card:hover .card-bg { transform: scale(1.06); }
+
+        .p1 .card-bg { background: linear-gradient(135deg, #180c06 0%, #2a1509 60%, rgba(255,90,32,.18) 100%); }
+        .p2 .card-bg { background: linear-gradient(135deg, #06101a 0%, #0e1d2e 60%, rgba(32,130,255,.18) 100%); }
+        .p3 .card-bg { background: linear-gradient(135deg, #0a1206 0%, #141f0a 60%, rgba(100,200,30,.18) 100%); }
+        .p4 .card-bg { background: linear-gradient(135deg, #100614 0%, #1c0e22 60%, rgba(180,40,255,.18) 100%); }
+        .p5 .card-bg { background: linear-gradient(135deg, #141006 0%, #231e0b 60%, rgba(255,200,32,.18) 100%); }
+
+        .card-num {
+            position: absolute; top: 20px; right: 24px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 88px; line-height: 1;
+            color: rgba(255,255,255,.035);
+            user-select: none;
+        }
+        .card-content {
+            position: absolute; inset: 0;
+            padding: 36px;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%);
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--orange); margin-bottom: 12px;
+            opacity: 0; transform: translateY(8px);
+            transition: opacity .35s, transform .35s;
+        }
+        .product-card:hover .card-tag { opacity: 1; transform: translateY(0); }
+        .card-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px; letter-spacing: 2px;
+            color: var(--white); line-height: 1;
+        }
+        .wide .card-name { font-size: 56px; }
+        .card-desc {
+            font-size: 13px; color: var(--cream-dim);
+            margin-top: 10px; font-weight: 300;
+            max-width: 320px;
+            opacity: 0; transform: translateY(10px);
+            transition: opacity .35s .05s, transform .35s .05s;
+        }
+        .product-card:hover .card-desc { opacity: 1; transform: translateY(0); }
+        .card-arrow {
+            position: absolute; top: 32px; left: 36px;
+            width: 44px; height: 44px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,.4); font-size: 16px;
+            opacity: 0; transform: scale(.7);
+            transition: opacity .3s, transform .3s, border-color .3s, color .3s;
+        }
+        .product-card:hover .card-arrow {
+            opacity: 1; transform: scale(1);
+            border-color: var(--orange); color: var(--orange);
+        }
+
+        /* ─── FEATURES (light bg) ─────────────────────── */
+        .features-section {
+            background: var(--cream);
+            padding: 120px 64px;
+        }
+        .features-section .section-title { color: #0C0C0C; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+            margin-top: 72px;
+        }
+        .feature-card {
+            background: white;
+            padding: 56px 48px;
+            position: relative; overflow: hidden;
+            border-bottom: 2px solid transparent;
+            transition: border-color .3s, transform .3s;
+        }
+        .feature-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+        .feat-bignum {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 110px; line-height: 1;
+            color: rgba(0,0,0,.04);
+            position: absolute; top: -10px; right: -4px;
+            user-select: none;
+        }
+        .feat-bar {
+            width: 36px; height: 3px;
+            background: var(--orange);
+            margin-bottom: 32px;
+        }
+        .feat-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px; letter-spacing: 2px;
+            color: #0C0C0C; margin-bottom: 18px;
+        }
+        .feat-text {
+            font-size: 15px; line-height: 1.75; color: #555;
+        }
+
+        /* ─── PROCESS ─────────────────────────────────── */
+        .process-section {
+            padding: 120px 64px;
+            position: relative; overflow: hidden;
+        }
+        .process-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse 50% 60% at 80% 50%, rgba(255,69,32,.06) 0%, transparent 55%);
+        }
+        .process-layout {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+            align-items: center; margin-top: 80px;
+        }
+        .process-steps { display: flex; flex-direction: column; gap: 0; }
+        .process-step {
+            display: flex; gap: 28px; align-items: flex-start;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            transition: padding-left .3s;
+        }
+        .process-step:first-child { padding-top: 0; }
+        .process-step:last-child { border-bottom: none; }
+        .process-step:hover { padding-left: 8px; }
+        .step-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px; line-height: 1;
+            color: var(--orange); opacity: .35;
+            min-width: 56px;
+            transition: opacity .3s;
+        }
+        .process-step:hover .step-num { opacity: 1; }
+        .step-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px; letter-spacing: 2px;
+            color: var(--white); margin-bottom: 10px;
+        }
+        .step-text { font-size: 14px; color: var(--cream-dim); line-height: 1.7; }
+        .process-visual {
+            display: flex; align-items: center; justify-content: center;
+        }
+        .process-ring-wrap {
+            position: relative; width: 380px; height: 380px;
+        }
+        .proc-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+        }
+        .proc-ring-1 {
+            width: 340px; height: 340px;
+            border-color: rgba(255,69,32,.15);
+            animation: spin-slow 25s linear infinite;
+        }
+        .proc-ring-2 {
+            width: 250px; height: 250px;
+            border-color: rgba(255,69,32,.1);
+            animation: spin-slow 18s linear infinite reverse;
+        }
+        .proc-ring-3 {
+            width: 160px; height: 160px;
+            border-color: rgba(255,69,32,.2);
+            animation: spin-slow 12s linear infinite;
+        }
+        .proc-center {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 90px; height: 90px;
+            background: radial-gradient(circle, rgba(255,69,32,.4), rgba(255,69,32,.05));
+            border-radius: 50%;
+            border: 1px solid rgba(255,69,32,.3);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .proc-center-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px; letter-spacing: 3px;
+            color: var(--orange); text-align: center;
+            line-height: 1.2;
+        }
+
+        /* ─── CTA STRIP ───────────────────────────────── */
+        .cta-section {
+            background: var(--orange);
+            padding: 80px 64px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 40px;
+        }
+        .cta-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 5vw, 72px);
+            line-height: .92; color: var(--white);
+        }
+        .cta-sub {
+            font-size: 16px; color: rgba(255,255,255,.75);
+            font-weight: 300; max-width: 400px; line-height: 1.6;
+        }
+        .btn-white {
+            display: inline-block;
+            background: var(--white);
+            color: var(--orange);
+            padding: 18px 48px;
+            font-family: 'Jost', sans-serif;
+            font-size: 12px; font-weight: 600;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: none;
+            transition: transform .2s, box-shadow .2s;
+        }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+
+        /* ─── FOOTER ──────────────────────────────────── */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 80px 64px 40px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
+            gap: 64px; margin-bottom: 64px;
+        }
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px; letter-spacing: 5px; color: var(--white);
+            margin-bottom: 20px; display: block;
+            text-decoration: none;
+        }
+        .footer-logo em { color: var(--orange); font-style: normal; }
+        .footer-tagline {
+            font-size: 14px; color: var(--muted); line-height: 1.7;
+            max-width: 240px;
+        }
+        .footer-social {
+            display: flex; gap: 14px; margin-top: 28px;
+        }
+        .social-link {
+            width: 38px; height: 38px;
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--muted); font-size: 13px;
+            text-decoration: none;
+            transition: border-color .2s, color .2s, background .2s;
+            cursor: none;
+        }
+        .social-link:hover { border-color: var(--orange); color: var(--orange); background: rgba(255,69,32,.06); }
+        .footer-col-head {
+            font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase;
+            color: var(--orange); margin-bottom: 24px; display: block;
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+        .footer-links a {
+            color: var(--muted); text-decoration: none; font-size: 14px;
+            transition: color .2s;
+        }
+        .footer-links a:hover { color: var(--cream); }
+        .footer-contact-item {
+            display: flex; gap: 10px; margin-bottom: 14px;
+            font-size: 13px; color: var(--muted); line-height: 1.5;
+        }
+        .footer-contact-item strong { color: var(--cream-dim); font-weight: 500; }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 36px; border-top: 1px solid var(--border);
+        }
+        .footer-copy { font-size: 12px; color: var(--muted); }
+        .footer-back {
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--muted); text-decoration: none;
+            display: flex; align-items: center; gap: 8px;
+            transition: color .2s;
+        }
+        .footer-back:hover { color: var(--orange); }
+
+        /* ─── REVEAL ANIMATION ────────────────────────── */
+        .reveal {
+            opacity: 0; transform: translateY(36px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: .1s; }
+        .reveal-d2 { transition-delay: .2s; }
+        .reveal-d3 { transition-delay: .3s; }
+
+        /* ─── CONTACT SECTION ────────────────────────── */
+        .contact-section {
+            padding: 120px 64px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .contact-left .section-eyebrow { margin-bottom: 16px; }
+        .contact-lead {
+            font-size: 15px; color: var(--cream-dim); line-height: 1.75;
+            margin-top: 24px; margin-bottom: 48px; max-width: 440px;
+        }
+        .contact-form { display: flex; flex-direction: column; gap: 16px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-label {
+            font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+        }
+        .form-input, .form-textarea, .form-select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--cream);
+            font-family: 'Jost', sans-serif;
+            font-size: 14px; font-weight: 300;
+            padding: 15px 18px;
+            outline: none;
+            transition: border-color .25s, background .25s;
+            width: 100%;
+            -webkit-appearance: none;
+        }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+        .form-input:focus, .form-textarea:focus { border-color: var(--orange); background: #181818; }
+        .form-textarea { height: 130px; resize: vertical; }
+        .btn-submit {
+            align-self: flex-start;
+            background: var(--orange); color: var(--white);
+            border: none; cursor: pointer;
+            padding: 17px 44px;
+            font-family: 'Jost', sans-serif;
+            font-size: 12px; font-weight: 600;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            transition: background .2s, transform .2s;
+            margin-top: 4px;
+        }
+        .btn-submit:hover { background: #cc3516; transform: translateY(-2px); }
+        .form-success {
+            display: none;
+            background: rgba(255,69,32,.1);
+            border: 1px solid rgba(255,69,32,.3);
+            padding: 20px 24px;
+            font-size: 14px; color: var(--orange);
+            letter-spacing: 1px;
+        }
+
+        .contact-right { display: flex; flex-direction: column; gap: 4px; }
+        .contact-map {
+            width: 100%; height: 300px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .contact-map iframe {
+            width: 100%; height: 100%; border: 0;
+            filter: grayscale(100%) invert(92%) contrast(90%) brightness(85%);
+            display: block;
+        }
+        .ci-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 22px 26px;
+            display: flex; gap: 18px; align-items: flex-start;
+            transition: border-color .2s;
+        }
+        .ci-card + .ci-card { margin-top: 4px; }
+        .ci-card:hover { border-color: rgba(255,69,32,.25); }
+        .ci-dot {
+            width: 8px; height: 8px;
+            background: var(--orange); border-radius: 50%;
+            flex-shrink: 0; margin-top: 6px;
+        }
+        .ci-label {
+            font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 5px; display: block;
+        }
+        .ci-value {
+            font-size: 14px; color: var(--cream); font-weight: 400; line-height: 1.55;
+        }
+        .ci-value a { color: var(--cream); text-decoration: none; transition: color .2s; }
+        .ci-value a:hover { color: var(--orange); }
+
+        /* ─── HAMBURGER ───────────────────────────────── */
+        .nav-hamburger {
+            display: none;
+            flex-direction: column; justify-content: center; gap: 5px;
+            width: 40px; height: 40px;
+            background: none; border: none; cursor: pointer;
+            padding: 4px; z-index: 300;
+        }
+        .nav-hamburger span {
+            display: block; width: 24px; height: 1.5px;
+            background: var(--white);
+            transition: transform .35s ease, opacity .25s ease, width .3s ease;
+            transform-origin: center;
+        }
+        .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+        .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ─── TABLET (≤1024px) ────────────────────────── */
+        @media (max-width: 1024px) {
+            nav { padding: 22px 32px; }
+            nav.scrolled { padding: 14px 32px; }
+            .hero-left { padding: 130px 40px 80px; }
+            .hero-line { left: 40px; right: 40px; }
+            .products-section { padding: 100px 40px; }
+            .features-section { padding: 100px 40px; }
+            .process-section { padding: 100px 40px; }
+            .cta-section { padding: 72px 40px; }
+            footer { padding: 72px 40px 36px; }
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
+            .footer-grid > div:last-child { grid-column: 1 / -1; }
+        }
+
+        /* ─── MOBILE (≤768px) ─────────────────────────── */
+        @media (max-width: 768px) {
+            /* cursor off on touch */
+            body { cursor: auto; }
+            #cursor-dot, #cursor-ring { display: none; }
+
+            /* nav */
+            nav { padding: 16px 20px; }
+            nav.scrolled { padding: 14px 20px; background: rgba(12,12,12,.97); }
+            .nav-hamburger { display: flex; }
+            .nav-links {
+                position: fixed; inset: 0; z-index: 250;
+                background: rgba(12,12,12,.97);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                justify-content: center; align-items: center;
+                gap: 36px;
+                transform: translateX(100%);
+                transition: transform .4s cubic-bezier(.23,1,.32,1);
+            }
+            .nav-links.open { transform: translateX(0); }
+            .nav-links a {
+                font-size: 13px; letter-spacing: 3px;
+            }
+            .nav-links li:last-child .nav-cta {
+                padding: 14px 48px !important; font-size: 12px !important;
+            }
+
+            /* hero */
+            .hero { grid-template-columns: 1fr; min-height: 100svh; }
+            .hero-right { display: none; }
+            .hero-left { padding: 96px 20px 80px; justify-content: flex-end; }
+            .hero-title { font-size: clamp(68px, 19vw, 96px); }
+            .hero-eyebrow { font-size: 9px; margin-bottom: 24px; }
+            .hero-desc { font-size: 15px; margin-top: 28px; max-width: 100%; }
+            .hero-actions { flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+            .btn-primary { padding: 15px 32px; font-size: 11px; }
+            .hero-line { left: 20px; right: 20px; bottom: 28px; }
+            .hero-badge { display: none; }
+
+            /* stats */
+            .stats { grid-template-columns: 1fr 1fr; }
+            .stat-item {
+                padding: 36px 16px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .stat-item:nth-child(odd) { border-right: 1px solid var(--border); }
+            .stat-item:nth-child(3),
+            .stat-item:nth-child(4) { border-bottom: none; }
+            .stat-num { font-size: 52px; }
+            .stat-unit { font-size: 28px; }
+            .stat-label { font-size: 9px; margin-top: 8px; }
+
+            /* products */
+            .products-section { padding: 60px 20px; }
+            .products-head { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 32px; }
+            .products-head .btn-ghost { display: none; }
+            .products-grid { grid-template-columns: 1fr; gap: 3px; }
+            .product-card { aspect-ratio: 5/4; }
+            .product-card.wide { grid-column: span 1; aspect-ratio: 5/4; }
+            .card-tag { opacity: 1; transform: none; }
+            .card-desc { opacity: 1; transform: none; }
+            .card-num { font-size: 56px; }
+            .card-name { font-size: 30px; }
+            .wide .card-name { font-size: 30px; }
+            .card-content { padding: 24px; }
+
+            /* features */
+            .features-section { padding: 60px 20px; }
+            .features-grid { grid-template-columns: 1fr; gap: 3px; margin-top: 36px; }
+            .feature-card { padding: 36px 24px; }
+            .feat-bignum { font-size: 80px; }
+            .feat-title { font-size: 26px; }
+            .feat-text { font-size: 14px; }
+
+            /* process */
+            .process-section { padding: 60px 20px; }
+            .process-layout { grid-template-columns: 1fr; margin-top: 40px; gap: 0; }
+            .process-visual { display: none; }
+            .process-step { gap: 20px; padding: 24px 0; }
+            .step-num { font-size: 36px; min-width: 44px; }
+            .step-title { font-size: 22px; }
+            .step-text { font-size: 14px; }
+
+            /* cta */
+            .cta-section {
+                flex-direction: column; align-items: flex-start;
+                padding: 56px 20px; gap: 28px;
+            }
+            .cta-text { font-size: clamp(44px, 13vw, 60px); }
+            .cta-sub { font-size: 15px; max-width: 100%; }
+            .btn-white { width: 100%; text-align: center; padding: 18px 20px; }
+
+            /* footer */
+            footer { padding: 56px 20px 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; margin-bottom: 40px; }
+            .footer-logo { font-size: 30px; }
+            .footer-tagline { max-width: 100%; }
+            .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+            .footer-back { justify-content: center; }
+
+            /* section typography */
+            .section-title { font-size: clamp(44px, 12vw, 64px); }
+        }
+
+        /* ─── CONTACT RESPONSIVE ─────────────────────── */
+        @media (max-width: 1024px) {
+            .contact-section { padding: 100px 40px; gap: 56px; }
+        }
+        @media (max-width: 768px) {
+            .contact-section { grid-template-columns: 1fr; padding: 60px 20px; gap: 56px; }
+            .form-row { grid-template-columns: 1fr; gap: 16px; }
+            .btn-submit { width: 100%; text-align: center; align-self: stretch; }
+            .contact-map { height: 240px; }
+        }
+
+        /* ─── SMALL MOBILE (≤380px) ───────────────────── */
+        @media (max-width: 380px) {
+            .hero-title { font-size: 60px; }
+            .stat-num { font-size: 44px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+    <a href="#" class="nav-logo"><em>PH</em> PLÁSTICOS</a>
+    <ul class="nav-links" id="nav-links">
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#contato" class="nav-cta">Orçamento</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grain"></div>
+
+    <div class="hero-left">
+        <div class="hero-eyebrow">Tradição Automotiva · Desde 1988</div>
+        <h1 class="hero-title">
+            <span class="line1">ACESSÓRIOS</span>
+            <span class="line2">LINHA</span>
+            <span class="line3">AUTOMOTIVA</span>
+        </h1>
+        <p class="hero-desc">
+            Mais de 35 anos fabricando antenas, molduras de placa, protetores, capas de cinto e peças de reposição para veículos. Qualidade que o mercado reconhece.
+        </p>
+        <div class="hero-actions">
+            <a href="#produtos" class="btn-primary">Ver Produtos</a>
+            <a href="#contato" class="btn-ghost">Solicitar Orçamento</a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="hero-visual">
+            <div class="ring-deco"></div>
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="orb orb-4"></div>
+        </div>
+    </div>
+
+    <div class="hero-line">
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll para explorar
+        </div>
+        <div class="hero-badge">Est. 1988 · São Paulo, Brasil</div>
+    </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span class="ticker-item">Antenas Automotivas</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Moldura de Placa Mercosul</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Capas de Cinto</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Travesseiro de Pescoço</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Protetores de Porta</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Ponteiras de Antena</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Desde 1988</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">100+ Produtos</span><span class="ticker-item ticker-sep">·</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item">Antenas Automotivas</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Moldura de Placa Mercosul</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Capas de Cinto</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Travesseiro de Pescoço</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Protetores de Porta</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Ponteiras de Antena</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">Desde 1988</span><span class="ticker-item ticker-sep">·</span>
+        <span class="ticker-item">100+ Produtos</span><span class="ticker-item ticker-sep">·</span>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat-item reveal">
+        <div class="stat-num">35<span class="stat-unit">+</span></div>
+        <div class="stat-label">Anos no Mercado</div>
+    </div>
+    <div class="stat-item reveal reveal-d1">
+        <div class="stat-num">100<span class="stat-unit">+</span></div>
+        <div class="stat-label">Produtos no Catálogo</div>
+    </div>
+    <div class="stat-item reveal reveal-d2">
+        <div class="stat-num">1988<span class="stat-unit"></span></div>
+        <div class="stat-label">Ano de Fundação</div>
+    </div>
+    <div class="stat-item reveal reveal-d3">
+        <div class="stat-num">SP<span class="stat-unit"></span></div>
+        <div class="stat-label">Fabricação Nacional</div>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="produtos">
+    <div class="products-head">
+        <div>
+            <div class="section-eyebrow reveal">Catálogo</div>
+            <h2 class="section-title reveal reveal-d1">NOSSOS<br>PRODUTOS</h2>
+        </div>
+        <a href="#contato" class="btn-ghost reveal">Ver catálogo completo</a>
+    </div>
+    <div class="products-grid">
+        <div class="product-card p1 wide reveal">
+            <div class="card-bg"></div>
+            <div class="card-num">01</div>
+            <div class="card-arrow">↗</div>
+            <div class="card-content">
+                <div class="card-tag">Mais Vendido</div>
+                <div class="card-name">Antenas Automotivas</div>
+                <div class="card-desc">30cm, angulação 45°, fixação com dupla cola. Compatível com todos os modelos de veículos nacionais e importados.</div>
+            </div>
+        </div>
+        <div class="product-card p2 reveal reveal-d1">
+            <div class="card-bg"></div>
+            <div class="card-num">02</div>
+            <div class="card-arrow">↗</div>
+            <div class="card-content">
+                <div class="card-tag">Homologado DETRAN</div>
+                <div class="card-name">Moldura de Placa Mercosul</div>
+                <div class="card-desc">143mm × 413mm. Aprovada pelo DETRAN. Disponível em diversas cores.</div>
+            </div>
+        </div>
+        <div class="product-card p3 reveal reveal-d2">
+            <div class="card-bg"></div>
+            <div class="card-num">03</div>
+            <div class="card-arrow">↗</div>
+            <div class="card-content">
+                <div class="card-tag">Personalização</div>
+                <div class="card-name">Capas de Cinto</div>
+                <div class="card-desc">Tecido acolchoado com bordado. Personalizadas com logomarca. Conforto e identidade para a sua frota.</div>
+            </div>
+        </div>
+        <div class="product-card p4 reveal reveal-d1">
+            <div class="card-bg"></div>
+            <div class="card-num">04</div>
+            <div class="card-arrow">↗</div>
+            <div class="card-content">
+                <div class="card-tag">Conforto</div>
+                <div class="card-name">Travesseiro de Pescoço</div>
+                <div class="card-desc">Poliéster com recheio de silicone hipoalergênico e lavável. Ideal para longas viagens.</div>
+            </div>
+        </div>
+        <div class="product-card p5 reveal reveal-d2">
+            <div class="card-bg"></div>
+            <div class="card-num">05</div>
+            <div class="card-arrow">↗</div>
+            <div class="card-content">
+                <div class="card-tag">Proteção</div>
+                <div class="card-name">Protetores de Porta &amp; Ponteiras</div>
+                <div class="card-desc">Protetores de borracha e ponteiras de antena em EVA resistente às intempéries.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="diferenciais">
+    <div class="section-eyebrow">Por que a PH</div>
+    <h2 class="section-title">NOSSOS<br>DIFERENCIAIS</h2>
+    <div class="features-grid">
+        <div class="feature-card reveal">
+            <div class="feat-bignum">01</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">35 Anos de Tradição</div>
+            <p class="feat-text">Fundada em 1988, a PH Plásticos é referência no mercado de acessórios automotivos. Décadas de experiência garantem produtos confiáveis e testados nas condições reais da estrada.</p>
+        </div>
+        <div class="feature-card reveal reveal-d1">
+            <div class="feat-bignum">02</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">Personalização de Frota</div>
+            <p class="feat-text">Capas de cinto, travesseiros e protetores com bordado personalizado. Ideal para frotas corporativas, táxis, aplicativos e concessionárias que querem identidade visual.</p>
+        </div>
+        <div class="feature-card reveal reveal-d2">
+            <div class="feat-bignum">03</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">Homologação e Conformidade</div>
+            <p class="feat-text">Molduras de placa aprovadas pelo DETRAN no padrão Mercosul. Produtos desenvolvidos em conformidade com as normas do CONTRAN para segurança dos motoristas.</p>
+        </div>
+        <div class="feature-card reveal">
+            <div class="feat-bignum">04</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">100+ Itens em Estoque</div>
+            <p class="feat-text">Antenas, molduras, ponteiras, capas e acessórios prontos para pronta entrega. Variedade de cores e modelos para atender toda a linha automotiva nacional e importada.</p>
+        </div>
+        <div class="feature-card reveal reveal-d1">
+            <div class="feat-bignum">05</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">Fabricação Nacional</div>
+            <p class="feat-text">Produção própria em São Paulo com matéria-prima de qualidade. Sem intermediários, com preço justo e agilidade no atendimento a revendas, oficinas e distribuidoras.</p>
+        </div>
+        <div class="feature-card reveal reveal-d2">
+            <div class="feat-bignum">06</div>
+            <div class="feat-bar"></div>
+            <div class="feat-title">Atendimento Direto</div>
+            <p class="feat-text">Equipe especializada para ajudar na escolha do produto certo para cada veículo e aplicação. Atendemos varejistas, atacadistas e consumidor final com o mesmo cuidado.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="processo">
+    <div class="process-bg"></div>
+    <div class="section-eyebrow reveal">Como funciona</div>
+    <h2 class="section-title reveal reveal-d1">DO PEDIDO<br>À ENTREGA</h2>
+    <div class="process-layout">
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-num">01</div>
+                <div>
+                    <div class="step-title">Entre em Contato</div>
+                    <p class="step-text">Nos fale pelo WhatsApp, e-mail ou formulário. Informe os produtos, quantidades e se precisa de personalização — respondemos rapidamente.</p>
+                </div>
+            </div>
+            <div class="process-step reveal reveal-d1">
+                <div class="step-num">02</div>
+                <div>
+                    <div class="step-title">Receba seu Orçamento</div>
+                    <p class="step-text">Enviamos proposta com preços, condições de pagamento e prazo de entrega. Trabalhamos com pedidos avulsos e compras em atacado.</p>
+                </div>
+            </div>
+            <div class="process-step reveal reveal-d2">
+                <div class="step-num">03</div>
+                <div>
+                    <div class="step-title">Confirmação &amp; Produção</div>
+                    <p class="step-text">Para pedidos personalizados (bordados, logomarca), aprovamos a arte antes de produzir. Itens de linha saem imediatamente do estoque.</p>
+                </div>
+            </div>
+            <div class="process-step reveal reveal-d3">
+                <div class="step-num">04</div>
+                <div>
+                    <div class="step-title">Entrega em Todo o Brasil</div>
+                    <p class="step-text">Despachamos para todo o território nacional. Embalagem segura, nota fiscal e suporte pós-venda. Sua satisfação é nossa tradição.</p>
+                </div>
+            </div>
+        </div>
+        <div class="process-visual">
+            <div class="process-ring-wrap">
+                <div class="proc-ring proc-ring-1"></div>
+                <div class="proc-ring proc-ring-2"></div>
+                <div class="proc-ring proc-ring-3"></div>
+                <div class="proc-center">
+                    <div class="proc-center-text">PH<br>PLÁST.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-section">
+    <div>
+        <div class="cta-text">EQUIPE SEU<br>VEÍCULO.</div>
+        <p class="cta-sub" style="margin-top:16px">35 anos de tradição em acessórios automotivos. Fale conosco e encontre o produto certo para você ou sua frota.</p>
+    </div>
+    <a href="mailto:contato@phplasticos.com.br" class="btn-white">Fale Conosco →</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contato">
+    <div class="contact-left">
+        <div class="section-eyebrow reveal">Fale Conosco</div>
+        <h2 class="section-title reveal reveal-d1">ENTRE EM<br>CONTATO</h2>
+        <p class="contact-lead reveal reveal-d2">
+            Envie suas dúvidas, sugestões ou pedidos de orçamento. Teremos o prazer em responder o mais breve possível.
+        </p>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="f-nome">Nome</label>
+                    <input class="form-input" id="f-nome" type="text" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="f-tel">Telefone</label>
+                    <input class="form-input" id="f-tel" type="tel" placeholder="(11) 90000-0000">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="f-email">E-mail</label>
+                <input class="form-input" id="f-email" type="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="f-assunto">Assunto</label>
+                <input class="form-input" id="f-assunto" type="text" placeholder="Ex: Orçamento de antenas, Revenda...">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="f-msg">Mensagem</label>
+                <textarea class="form-textarea" id="f-msg" placeholder="Descreva sua necessidade..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Enviar Mensagem →</button>
+            <div class="form-success" id="form-success">
+                Mensagem enviada! Entraremos em contato em breve.
+            </div>
+        </form>
+    </div>
+
+    <div class="contact-right reveal reveal-d1">
+        <div class="contact-map">
+            <iframe
+                src="https://maps.google.com/maps?q=Av+Marginal+do+Rio+Jundiai+300+Varzea+Paulista+SP+Brazil&output=embed&z=15"
+                title="Localização PH Plásticos"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div class="ci-card">
+            <div class="ci-dot"></div>
+            <div>
+                <span class="ci-label">Endereço</span>
+                <div class="ci-value">
+                    Av. Marginal do Rio Jundiaí, 300 — Galpão 2<br>
+                    Área Industrial · Várzea Paulista — SP
+                </div>
+            </div>
+        </div>
+        <div class="ci-card">
+            <div class="ci-dot"></div>
+            <div>
+                <span class="ci-label">Telefone</span>
+                <div class="ci-value">
+                    <a href="tel:+551146061155">(11) 4606-1155</a>
+                </div>
+            </div>
+        </div>
+        <div class="ci-card">
+            <div class="ci-dot"></div>
+            <div>
+                <span class="ci-label">E-mail</span>
+                <div class="ci-value">
+                    <a href="mailto:vendas@phplasticos.com.br">vendas@phplasticos.com.br</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <a href="#" class="footer-logo"><em>PH</em> PLÁSTICOS</a>
+            <p class="footer-tagline">Tradição em acessórios e peças de reposição para a linha automotiva. Desde 1988 equipando veículos em todo o Brasil.</p>
+            <div class="footer-social">
+                <a href="#" class="social-link" aria-label="Instagram">in</a>
+                <a href="#" class="social-link" aria-label="WhatsApp">W</a>
+                <a href="#" class="social-link" aria-label="Facebook">f</a>
+                <a href="#" class="social-link" aria-label="YouTube">▶</a>
+            </div>
+        </div>
+        <div>
+            <span class="footer-col-head">Produtos</span>
+            <ul class="footer-links">
+                <li><a href="#">Antenas Automotivas</a></li>
+                <li><a href="#">Moldura de Placa Mercosul</a></li>
+                <li><a href="#">Capas de Cinto</a></li>
+                <li><a href="#">Travesseiro de Pescoço</a></li>
+                <li><a href="#">Protetores de Porta</a></li>
+                <li><a href="#">Ponteiras de Antena</a></li>
+            </ul>
+        </div>
+        <div>
+            <span class="footer-col-head">Empresa</span>
+            <ul class="footer-links">
+                <li><a href="#">Quem Somos</a></li>
+                <li><a href="#">Seja um Revendedor</a></li>
+                <li><a href="#">Trabalhe Conosco</a></li>
+                <li><a href="#">Catálogo Completo</a></li>
+                <li><a href="#">Fale Conosco</a></li>
+            </ul>
+        </div>
+        <div>
+            <span class="footer-col-head">Contato</span>
+            <div class="footer-contact-item">
+                <strong>Tel</strong>
+                <span><a href="tel:+551146061155" style="color:inherit;text-decoration:none">(11) 4606-1155</a></span>
+            </div>
+            <div class="footer-contact-item">
+                <strong>E-mail</strong>
+                <span><a href="mailto:vendas@phplasticos.com.br" style="color:inherit;text-decoration:none">vendas@phplasticos.com.br</a></span>
+            </div>
+            <div class="footer-contact-item">
+                <strong>Endereço</strong>
+                <span>Av. Marginal do Rio Jundiaí, 300<br>Galpão 2 · Várzea Paulista – SP</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-copy">© 2025 PH Plásticos. Todos os direitos reservados.</span>
+        <a href="#" class="footer-back">Voltar ao topo ↑</a>
+    </div>
+</footer>
+
+<script>
+    // Custom cursor (desktop only)
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    if (!isTouch) {
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        function animateCursor() {
+            dot.style.left  = mx + 'px';
+            dot.style.top   = my + 'px';
+            rx += (mx - rx) * 0.14;
+            ry += (my - ry) * 0.14;
+            ring.style.left = rx + 'px';
+            ring.style.top  = ry + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                dot.style.transform = 'translate(-50%,-50%) scale(2.5)';
+                dot.style.opacity   = '.6';
+            });
+            el.addEventListener('mouseleave', () => {
+                dot.style.transform = 'translate(-50%,-50%) scale(1)';
+                dot.style.opacity   = '1';
+            });
+        });
+    }
+
+    // Hamburger menu
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('in');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Animated stats counter
+    function animateCount(el, target, suffix = '') {
+        const dur = 1800;
+        const start = performance.now();
+        const isFloat = target % 1 !== 0;
+        function update(now) {
+            const t = Math.min((now - start) / dur, 1);
+            const ease = 1 - Math.pow(1 - t, 4);
+            const val = target * ease;
+            el.textContent = isFloat
+                ? val.toFixed(1)
+                : Math.floor(val).toLocaleString('pt-BR') + suffix;
+            if (t < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+    const statNums = document.querySelectorAll('.stat-num');
+    const statObs  = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el   = e.target;
+            const unit = el.querySelector('.stat-unit');
+            const suf  = unit ? unit.textContent : '';
+            const raw  = el.textContent.replace(/[^0-9.]/g, '');
+            const val  = parseFloat(raw);
+            el.innerHTML = '0<span class="stat-unit">' + suf + '</span>';
+            animateCount(el.firstChild, val, '');
+            statObs.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+    statNums.forEach(n => statObs.observe(n));
+
+    // Contact form feedback
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    if (form) {
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const btn = form.querySelector('.btn-submit');
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+            setTimeout(() => {
+                form.reset();
+                btn.style.display = 'none';
+                success.style.display = 'block';
+            }, 1200);
+        });
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
